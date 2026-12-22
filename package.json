@@ -1,0 +1,59 @@
+{
+  "name": "safety-management",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "node --env-file-if-exists=.env server/index.mjs",
+    "dev:full": "node --env-file-if-exists=.env scripts/dev-all.mjs",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "test:api": "node --test server/store.test.mjs server/http.test.mjs server/agent.test.mjs server/meta-webhook.test.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@hookform/resolvers": "^7.0.22",
+    "@radix-ui/react-checkbox": "^1.4.5",
+    "@radix-ui/react-dialog": "^1.3.5",
+    "@radix-ui/react-dropdown-menu": "^2.3.0",
+    "@radix-ui/react-label": "^2.1.20",
+    "@radix-ui/react-popover": "^1.4.0",
+    "@radix-ui/react-select": "^2.5.0",
+    "@radix-ui/react-slot": "^1.5.3",
+    "@radix-ui/react-switch": "^1.4.5",
+    "@radix-ui/react-tabs": "^1.2.5",
+    "@radix-ui/react-tooltip": "^1.5.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-query": "^5.108.7",
+    "@tanstack/react-table": "^9.3.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.93.0",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "recharts": "^3.11.3",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.97.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3"
+  }
+}

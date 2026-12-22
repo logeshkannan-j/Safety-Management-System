@@ -1,0 +1,1313 @@
+{
+  "version": 1,
+  "registers": {
+    "permit": {
+      "label": "Work Permit",
+      "module": "Permit to Work",
+      "department": "safety",
+      "prefix": "PTW",
+      "initialStatus": "Draft",
+      "dateLabel": "Valid until",
+      "nameLabel": "Permit",
+      "ownerLabel": "Permit holder",
+      "fields": [
+        { "key": "permitType", "label": "Permit type", "type": "select", "options": ["General work", "Hot work", "Confined space", "Work at height", "Electrical", "Excavation", "Lifting", "Cold work"] },
+        { "key": "risk", "label": "Risk level", "type": "select", "options": ["Low", "Medium", "High", "Critical"] },
+        { "key": "workParty", "label": "Work party", "type": "text", "placeholder": "e.g. MEP Team 4" },
+        { "key": "validFrom", "label": "Valid from", "type": "text", "placeholder": "2026-12-18 07:00" },
+        { "key": "validTo", "label": "Valid to", "type": "text", "placeholder": "2026-12-18 17:00" },
+        { "key": "isolationRequired", "label": "Isolation required", "type": "select", "options": ["Yes", "No"] },
+        { "key": "gasTest", "label": "Gas test", "type": "select", "options": ["Not required", "Passed", "Failed"] },
+        { "key": "fireWatch", "label": "Fire watch", "type": "select", "options": ["Required", "Not required", "In place"] }
+      ]
+    },
+    "observation": {
+      "label": "Observation",
+      "module": "Observations",
+      "department": "safety",
+      "prefix": "OBS",
+      "initialStatus": "Open",
+      "dateLabel": "Due date",
+      "nameLabel": "Observation",
+      "ownerLabel": "Owner",
+      "fields": [
+        { "key": "category", "label": "Category", "type": "select", "options": ["Housekeeping", "Electrical", "Work at height", "Excavation", "Lifting", "PPE", "Access", "Barricades", "Environmental", "Other"] },
+        { "key": "immediateAction", "label": "Immediate action taken", "type": "textarea", "wide": true, "placeholder": "Controls applied before the observation was closed out" },
+        { "key": "correctedBy", "label": "Corrected by", "type": "text", "placeholder": "Name or team" }
+      ]
+    },
+    "incident": {
+      "label": "Incident",
+      "module": "Incidents",
+      "department": "safety",
+      "prefix": "INC",
+      "initialStatus": "Open",
+      "dateLabel": "Target close",
+      "nameLabel": "Incident",
+      "ownerLabel": "Reported by",
+      "fields": [
+        { "key": "category", "label": "Incident category", "type": "select", "options": ["Near miss", "First aid", "Lost time", "Property damage", "Dangerous occurrence"] },
+        { "key": "injured", "label": "People injured", "type": "number", "placeholder": "0" },
+        { "key": "immediateAction", "label": "Immediate action", "type": "textarea", "wide": true },
+        { "key": "rootCause", "label": "Root cause", "type": "textarea", "wide": true },
+        { "key": "investigationOwner", "label": "Investigation owner", "type": "text" },
+        { "key": "lostTimeDays", "label": "Lost time days", "type": "number", "placeholder": "0" }
+      ]
+    },
+    "ncr": {
+      "label": "NCR",
+      "module": "NCR / CAPA",
+      "department": "quality",
+      "prefix": "NCR",
+      "initialStatus": "Open",
+      "dateLabel": "Target closure",
+      "nameLabel": "NCR",
+      "ownerLabel": "Raised by",
+      "fields": [
+        { "key": "capaOwner", "label": "CAPA owner", "type": "text", "placeholder": "Responsible person or team" },
+        { "key": "rootCause", "label": "Root cause", "type": "textarea", "wide": true },
+        { "key": "containment", "label": "Containment action", "type": "textarea", "wide": true },
+        { "key": "verification", "label": "Verification method", "type": "text" }
+      ]
+    },
+    "risk_assessment": {
+      "label": "Risk Assessment",
+      "module": "Risk Assessment",
+      "department": "safety",
+      "prefix": "RA",
+      "initialStatus": "Draft",
+      "dateLabel": "Review date",
+      "nameLabel": "Assessment",
+      "ownerLabel": "Assessor",
+      "fields": [
+        { "key": "activity", "label": "Activity / task", "type": "text" },
+        { "key": "hazards", "label": "Hazards identified", "type": "textarea", "wide": true },
+        { "key": "likelihood", "label": "Likelihood (1–5)", "type": "number" },
+        { "key": "severity", "label": "Severity (1–5)", "type": "number" },
+        { "key": "controls", "label": "Control measures", "type": "textarea", "wide": true },
+        { "key": "risk", "label": "Residual risk", "type": "select", "options": ["Low", "Medium", "High", "Critical"] },
+        { "key": "reviewDate", "label": "Next review", "type": "date" }
+      ]
+    },
+    "jsa": {
+      "label": "JSA / HIRA",
+      "module": "JSA / HIRA",
+      "department": "safety",
+      "prefix": "JSA",
+      "initialStatus": "Draft",
+      "dateLabel": "Review date",
+      "nameLabel": "JSA",
+      "ownerLabel": "Prepared by",
+      "fields": [
+        { "key": "task", "label": "Task", "type": "text" },
+        { "key": "hazards", "label": "Hazards", "type": "textarea", "wide": true },
+        { "key": "controls", "label": "Controls", "type": "textarea", "wide": true },
+        { "key": "risk", "label": "Residual risk", "type": "select", "options": ["Low", "Medium", "High", "Critical"] },
+        { "key": "crew", "label": "Crew", "type": "text", "placeholder": "e.g. Lift crew 2" },
+        { "key": "ppe", "label": "PPE required", "type": "text", "wide": true }
+      ]
+    },
+    "inspection": {
+      "label": "Safety Inspection",
+      "module": "Inspections",
+      "department": "safety",
+      "prefix": "INS",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Scheduled date",
+      "nameLabel": "Inspection",
+      "ownerLabel": "Inspector",
+      "fields": [
+        { "key": "inspectionType", "label": "Inspection type", "type": "select", "options": ["Routine", "Weekly", "Monthly", "Targeted", "Pre-task", "Management walk"] },
+        { "key": "score", "label": "Score (%)", "type": "number" },
+        { "key": "findings", "label": "Findings", "type": "number" },
+        { "key": "closedFindings", "label": "Findings closed", "type": "number" },
+        { "key": "area", "label": "Area inspected", "type": "text" }
+      ]
+    },
+    "audit": {
+      "label": "Safety Audit",
+      "module": "Audits",
+      "department": "safety",
+      "prefix": "AUD",
+      "initialStatus": "Planned",
+      "dateLabel": "Audit date",
+      "nameLabel": "Audit",
+      "ownerLabel": "Lead auditor",
+      "fields": [
+        { "key": "auditor", "label": "Audit body / auditor", "type": "text" },
+        { "key": "auditType", "label": "Audit type", "type": "select", "options": ["Internal", "External", "Client", "Certification", "Supplier"] },
+        { "key": "score", "label": "Score (%)", "type": "number" },
+        { "key": "findings", "label": "Findings raised", "type": "number" },
+        { "key": "closedFindings", "label": "Findings closed", "type": "number" }
+      ]
+    },
+    "ppe": {
+      "label": "PPE Issue",
+      "module": "PPE",
+      "department": "safety",
+      "prefix": "PPE",
+      "initialStatus": "In stock",
+      "dateLabel": "Re-order date",
+      "nameLabel": "PPE item",
+      "ownerLabel": "Store",
+      "fields": [
+        { "key": "quantity", "label": "Quantity in stock", "type": "number", "placeholder": "0" },
+        { "key": "minStock", "label": "Minimum stock level", "type": "number", "placeholder": "0" },
+        { "key": "size", "label": "Size / specification", "type": "text" },
+        { "key": "issuedTo", "label": "Issued to", "type": "text" },
+        { "key": "issueDate", "label": "Issue date", "type": "date" }
+      ]
+    },
+    "training": {
+      "label": "Safety Training",
+      "module": "Training",
+      "department": "safety",
+      "prefix": "TRN",
+      "initialStatus": "Planned",
+      "dateLabel": "Training date",
+      "nameLabel": "Programme",
+      "ownerLabel": "Coordinator",
+      "fields": [
+        { "key": "trainer", "label": "Trainer", "type": "text" },
+        { "key": "seats", "label": "Seats", "type": "number" },
+        { "key": "enrolled", "label": "Enrolled", "type": "number" },
+        { "key": "validityMonths", "label": "Validity (months)", "type": "number" }
+      ]
+    },
+    "induction": {
+      "label": "Safety Induction",
+      "module": "Induction",
+      "department": "safety",
+      "prefix": "IND",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Induction date",
+      "nameLabel": "Induction batch",
+      "ownerLabel": "Coordinator",
+      "fields": [
+        { "key": "attendees", "label": "Attendees", "type": "number" },
+        { "key": "trainer", "label": "Trainer", "type": "text" },
+        { "key": "batch", "label": "Batch reference", "type": "text" }
+      ]
+    },
+    "contractor": {
+      "label": "Contractor",
+      "module": "Contractors",
+      "department": "operations",
+      "prefix": "CON",
+      "initialStatus": "Draft",
+      "dateLabel": "Contract expiry",
+      "nameLabel": "Contractor",
+      "ownerLabel": "Contract owner",
+      "fields": [
+        { "key": "contact", "label": "Primary contact", "type": "text", "placeholder": "name@contractor.example", "wide": true }
+      ]
+    },
+    "worker": {
+      "label": "Worker",
+      "module": "Workforce",
+      "department": "hr",
+      "prefix": "WRK",
+      "initialStatus": "Draft",
+      "dateLabel": "Induction / valid date",
+      "nameLabel": "Worker",
+      "ownerLabel": "Contractor",
+      "fields": [
+        { "key": "designation", "label": "Designation", "type": "text", "placeholder": "e.g. Rigging supervisor" },
+        { "key": "bloodGroup", "label": "Blood group", "type": "select", "options": ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"] },
+        { "key": "phone", "label": "Phone", "type": "text", "placeholder": "+91 98••• ••210" },
+        { "key": "emergencyContact", "label": "Emergency contact", "type": "text", "placeholder": "Name · relationship · phone" },
+        { "key": "idNumber", "label": "Government ID reference", "type": "text", "placeholder": "Masked ID reference" },
+        { "key": "validUntil", "label": "ID valid until", "type": "date" }
+      ]
+    },
+    "equipment": {
+      "label": "Equipment",
+      "module": "Equipment",
+      "department": "engineering",
+      "prefix": "EQ",
+      "initialStatus": "Available",
+      "dateLabel": "Inspection due",
+      "nameLabel": "Equipment",
+      "ownerLabel": "Custodian",
+      "fields": [
+        { "key": "category", "label": "Category", "type": "select", "options": ["Lifting", "Earthmoving", "Power", "Survey", "MEP", "Vehicle", "Other"] },
+        { "key": "serial", "label": "Serial / asset number", "type": "text" },
+        { "key": "capacity", "label": "Capacity / rating", "type": "text" },
+        { "key": "lastInspection", "label": "Last inspection", "type": "date" }
+      ]
+    },
+    "lifting": {
+      "label": "Lifting Plan",
+      "module": "Lifting",
+      "department": "safety",
+      "prefix": "LFT",
+      "initialStatus": "In review",
+      "dateLabel": "Lift date",
+      "nameLabel": "Lift plan",
+      "ownerLabel": "Lift planner",
+      "fields": [
+        { "key": "load", "label": "Load", "type": "text", "placeholder": "e.g. 28.4 t" },
+        { "key": "crane", "label": "Crane / equipment", "type": "text", "placeholder": "e.g. CC-2800" },
+        { "key": "riggingPlan", "label": "Rigging arrangement", "type": "text" },
+        { "key": "liftSupervisor", "label": "Lift supervisor", "type": "text" }
+      ]
+    },
+    "scaffolding": {
+      "label": "Scaffold",
+      "module": "Scaffolding",
+      "department": "safety",
+      "prefix": "SCF",
+      "initialStatus": "Inspection due",
+      "dateLabel": "Next inspection",
+      "nameLabel": "Scaffold",
+      "ownerLabel": "Scaffold coordinator",
+      "fields": [
+        { "key": "height", "label": "Height (m)", "type": "text", "placeholder": "e.g. 24" },
+        { "key": "inspector", "label": "Scaffold inspector", "type": "text" },
+        { "key": "tag", "label": "Tag colour", "type": "select", "options": ["Green", "Amber", "Red"] },
+        { "key": "loadClass", "label": "Load class", "type": "text", "placeholder": "e.g. Class 3" }
+      ]
+    },
+    "emergency": {
+      "label": "Emergency Item",
+      "module": "Emergency Management",
+      "department": "safety",
+      "prefix": "EMR",
+      "initialStatus": "Open",
+      "dateLabel": "Due date",
+      "nameLabel": "Emergency item",
+      "ownerLabel": "Owner",
+      "fields": [
+        { "key": "assembly", "label": "Assembly point", "type": "text" },
+        { "key": "participants", "label": "Participants", "type": "number" }
+      ]
+    },
+    "environment": {
+      "label": "Environment Check",
+      "module": "Environment",
+      "department": "safety",
+      "prefix": "ENV",
+      "initialStatus": "Open",
+      "dateLabel": "Due date",
+      "nameLabel": "Check",
+      "ownerLabel": "Owner",
+      "fields": [
+        { "key": "parameter", "label": "Parameter", "type": "text", "placeholder": "e.g. PM10" },
+        { "key": "reading", "label": "Reading", "type": "text", "placeholder": "e.g. 82 µg/m³" },
+        { "key": "limit", "label": "Consent limit", "type": "text" }
+      ]
+    },
+    "document": {
+      "label": "Document",
+      "module": "Document Intelligence",
+      "department": "administration",
+      "prefix": "DOC",
+      "initialStatus": "Draft",
+      "dateLabel": "Review date",
+      "nameLabel": "Document",
+      "ownerLabel": "Custodian",
+      "fields": [
+        { "key": "docType", "label": "Document type", "type": "select", "options": ["Method statement", "Procedure", "Register", "Report", "Drawing", "Risk assessment", "Certificate", "Other"] },
+        { "key": "revision", "label": "Revision", "type": "text", "placeholder": "e.g. C" },
+        { "key": "pages", "label": "Pages", "type": "number" }
+      ]
+    },
+    "visitor": {
+      "label": "Visitor",
+      "module": "Visitor Management",
+      "department": "security",
+      "prefix": "VIS",
+      "initialStatus": "Pending",
+      "dateLabel": "Visit date",
+      "nameLabel": "Visitor",
+      "ownerLabel": "Host",
+      "fields": [
+        { "key": "company", "label": "Company", "type": "text" },
+        { "key": "host", "label": "Host / escort", "type": "text" },
+        { "key": "phone", "label": "Phone", "type": "text" },
+        { "key": "validUntil", "label": "Pass valid until", "type": "date" }
+      ]
+    },
+    "vehicle": {
+      "label": "Vehicle",
+      "module": "Vehicle Management",
+      "department": "security",
+      "prefix": "VEH",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Expected date",
+      "nameLabel": "Vehicle",
+      "ownerLabel": "Owner",
+      "fields": [
+        { "key": "plate", "label": "Registration number", "type": "text" },
+        { "key": "driver", "label": "Driver", "type": "text" },
+        { "key": "vehicleType", "label": "Vehicle type", "type": "select", "options": ["Tipper", "RMC mixer", "Service van", "Crane", "Trailer", "Other"] }
+      ]
+    },
+    "material": {
+      "label": "Material Gate Pass",
+      "module": "Material Gate Pass",
+      "department": "security",
+      "prefix": "MGP",
+      "initialStatus": "Pending",
+      "dateLabel": "Movement date",
+      "nameLabel": "Material movement",
+      "ownerLabel": "Authorised by",
+      "fields": [
+        { "key": "direction", "label": "Direction", "type": "select", "options": ["Inbound", "Outbound"] },
+        { "key": "vehicle", "label": "Vehicle / carrier", "type": "text" },
+        { "key": "quantity", "label": "Quantity / description", "type": "text" }
+      ]
+    },
+    "access": {
+      "label": "Gate Pass",
+      "module": "Access Control",
+      "department": "security",
+      "prefix": "GA",
+      "initialStatus": "Pending",
+      "dateLabel": "Valid until",
+      "nameLabel": "Gate pass",
+      "ownerLabel": "Issued by",
+      "fields": [
+        { "key": "workerCode", "label": "Worker / pass code", "type": "text" },
+        { "key": "gate", "label": "Gate", "type": "text" }
+      ]
+    },
+    "ticket": {
+      "label": "Support Ticket",
+      "module": "Support Tickets",
+      "department": "administration",
+      "prefix": "TKT",
+      "initialStatus": "Open",
+      "dateLabel": "Target date",
+      "nameLabel": "Ticket",
+      "ownerLabel": "Raised by",
+      "fields": [
+        { "key": "category", "label": "Category", "type": "select", "options": ["Gate hardware", "Access", "Reports", "Data", "Training", "Other"] },
+        { "key": "assignee", "label": "Assignee", "type": "text", "placeholder": "e.g. IT Service Desk" }
+      ]
+    },
+    "integration": {
+      "label": "Integration",
+      "module": "Integrations",
+      "department": "administration",
+      "prefix": "INT",
+      "initialStatus": "Not configured",
+      "dateLabel": "Review date",
+      "nameLabel": "Integration",
+      "ownerLabel": "Owner",
+      "fields": [
+        { "key": "provider", "label": "Provider", "type": "text", "placeholder": "e.g. Meta" }
+      ]
+    },
+    "project": {
+      "label": "Project",
+      "module": "Projects",
+      "department": "operations",
+      "prefix": "PR",
+      "initialStatus": "Planning",
+      "dateLabel": "Target completion",
+      "nameLabel": "Project name",
+      "ownerLabel": "Project manager",
+      "fields": [
+        { "key": "client", "label": "Client", "type": "text", "placeholder": "e.g. Chennai Metro Rail Corporation" },
+        { "key": "progress", "label": "Progress (%)", "type": "number", "placeholder": "0" }
+      ]
+    },
+    "attendance": {
+      "label": "Attendance",
+      "module": "Attendance",
+      "department": "hr",
+      "prefix": "ATT",
+      "initialStatus": "Draft",
+      "dateLabel": "Date",
+      "nameLabel": "Attendance roll-up",
+      "ownerLabel": "Recorded by",
+      "fields": [
+        { "key": "present", "label": "Present", "type": "number" },
+        { "key": "absent", "label": "Absent", "type": "number" },
+        { "key": "leave", "label": "On leave", "type": "number" }
+      ]
+    },
+    "dlr": {
+      "label": "Daily Progress Report",
+      "module": "Daily Progress Reports",
+      "department": "operations",
+      "prefix": "DLR",
+      "initialStatus": "Draft",
+      "dateLabel": "Report date",
+      "nameLabel": "Report",
+      "ownerLabel": "Prepared by",
+      "fields": [
+        { "key": "manpower", "label": "Manpower", "type": "number" },
+        { "key": "progress", "label": "Progress (%)", "type": "number" },
+        { "key": "weather", "label": "Weather", "type": "text" }
+      ]
+    },
+    "activity": {
+      "label": "Site Activity",
+      "module": "Site Activities",
+      "department": "operations",
+      "prefix": "ACT",
+      "initialStatus": "Planned",
+      "dateLabel": "Planned date",
+      "nameLabel": "Activity",
+      "ownerLabel": "Owner",
+      "fields": [
+        { "key": "progress", "label": "Progress (%)", "type": "number" },
+        { "key": "crew", "label": "Crew", "type": "text" },
+        { "key": "zone", "label": "Zone", "type": "text" }
+      ]
+    },
+    "report": {
+      "label": "Report",
+      "module": "Reports",
+      "department": "intelligence",
+      "prefix": "RPT",
+      "initialStatus": "Draft",
+      "dateLabel": "Report date",
+      "nameLabel": "Report",
+      "ownerLabel": "Prepared by",
+      "fields": [
+        { "key": "period", "label": "Reporting period", "type": "text" }
+      ]
+    },
+    "message": {
+      "label": "Message",
+      "module": "Communication",
+      "department": "communication",
+      "prefix": "MSG",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Send date",
+      "nameLabel": "Subject",
+      "ownerLabel": "Sender",
+      "fields": [
+        { "key": "channel", "label": "Channel", "type": "select", "options": ["WhatsApp", "Email", "SMS", "In-app"] },
+        { "key": "direction", "label": "Direction", "type": "select", "options": ["Outbound", "Inbound"] },
+        { "key": "contact", "label": "Contact", "type": "text" }
+      ]
+    },
+    "toolbox_talk": {
+      "label": "Toolbox Talk",
+      "module": "Toolbox Talks",
+      "department": "safety",
+      "prefix": "TBT",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Talk date",
+      "nameLabel": "Talk topic",
+      "ownerLabel": "Presenter",
+      "nav": true,
+      "fields": [
+        { "key": "topic", "label": "Topic", "type": "text", "required": true, "placeholder": "e.g. Working near live traffic" },
+        { "key": "presenter", "label": "Presenter", "type": "text", "required": true },
+        { "key": "attendees", "label": "Attendees", "type": "number", "required": true, "placeholder": "0" },
+        { "key": "durationMinutes", "label": "Duration (minutes)", "type": "number" },
+        { "key": "keyPoints", "label": "Key points covered", "type": "textarea", "wide": true },
+        { "key": "actions", "label": "Actions agreed", "type": "textarea", "wide": true }
+      ]
+    },
+    "near_miss": {
+      "label": "Near Miss",
+      "module": "Near Miss",
+      "department": "safety",
+      "prefix": "NM",
+      "initialStatus": "Open",
+      "dateLabel": "Target close",
+      "nameLabel": "Near miss",
+      "ownerLabel": "Reported by",
+      "nav": true,
+      "fields": [
+        { "key": "potentialSeverity", "label": "Potential severity", "type": "select", "required": true, "options": ["Low", "Medium", "High", "Critical"] },
+        { "key": "immediateAction", "label": "Immediate action", "type": "textarea", "wide": true },
+        { "key": "rootCause", "label": "Root cause", "type": "textarea", "wide": true },
+        { "key": "witness", "label": "Witness", "type": "text" }
+      ]
+    },
+    "unsafe_act": {
+      "label": "Unsafe Act",
+      "module": "Unsafe Acts",
+      "department": "safety",
+      "prefix": "UA",
+      "initialStatus": "Open",
+      "dateLabel": "Target close",
+      "nameLabel": "Unsafe act",
+      "ownerLabel": "Observed by",
+      "nav": true,
+      "fields": [
+        { "key": "actType", "label": "Act type", "type": "select", "required": true, "options": ["PPE non-compliance", "Unsafe lifting", "Work at height", "Electrical", "Housekeeping", "Procedure violation", "Other"] },
+        { "key": "personRole", "label": "Person / role", "type": "text" },
+        { "key": "immediateAction", "label": "Immediate correction", "type": "textarea", "wide": true },
+        { "key": "corrected", "label": "Corrected on site", "type": "select", "options": ["Yes", "No"] }
+      ]
+    },
+    "unsafe_condition": {
+      "label": "Unsafe Condition",
+      "module": "Unsafe Conditions",
+      "department": "safety",
+      "prefix": "UC",
+      "initialStatus": "Open",
+      "dateLabel": "Target close",
+      "nameLabel": "Unsafe condition",
+      "ownerLabel": "Reported by",
+      "nav": true,
+      "fields": [
+        { "key": "conditionType", "label": "Condition type", "type": "select", "required": true, "options": ["Access / egress", "Edge protection", "Excavation", "Electrical", "Scaffolding", "Fire", "Housekeeping", "Other"] },
+        { "key": "area", "label": "Area", "type": "text" },
+        { "key": "immediateAction", "label": "Immediate control", "type": "textarea", "wide": true },
+        { "key": "barricaded", "label": "Area barricaded", "type": "select", "options": ["Yes", "No", "Not required"] }
+      ]
+    },
+    "safety_committee": {
+      "label": "Safety Committee",
+      "module": "Safety Committee",
+      "department": "safety",
+      "prefix": "SC",
+      "initialStatus": "Planned",
+      "dateLabel": "Meeting date",
+      "nameLabel": "Meeting",
+      "ownerLabel": "Chairperson",
+      "nav": true,
+      "fields": [
+        { "key": "chairperson", "label": "Chairperson", "type": "text", "required": true },
+        { "key": "members", "label": "Members present", "type": "number" },
+        { "key": "quorum", "label": "Quorum met", "type": "select", "options": ["Yes", "No"] },
+        { "key": "agenda", "label": "Agenda", "type": "textarea", "wide": true },
+        { "key": "decisions", "label": "Decisions and actions", "type": "textarea", "wide": true }
+      ]
+    },
+    "mock_drill": {
+      "label": "Mock Drill",
+      "module": "Mock Drills",
+      "department": "safety",
+      "prefix": "DRL",
+      "initialStatus": "Planned",
+      "dateLabel": "Drill date",
+      "nameLabel": "Drill",
+      "ownerLabel": "Drill coordinator",
+      "nav": true,
+      "fields": [
+        { "key": "drillType", "label": "Drill type", "type": "select", "required": true, "options": ["Fire evacuation", "Rescue", "Medical", "Chemical spill", "Confined space", "Emergency response"] },
+        { "key": "scenario", "label": "Scenario", "type": "textarea", "wide": true },
+        { "key": "participants", "label": "Participants", "type": "number" },
+        { "key": "evacuationTime", "label": "Evacuation time", "type": "text", "placeholder": "e.g. 6 min 20 s" },
+        { "key": "findings", "label": "Findings", "type": "textarea", "wide": true }
+      ]
+    },
+    "fire_extinguisher": {
+      "label": "Fire Extinguisher",
+      "module": "Fire Safety",
+      "department": "safety",
+      "prefix": "FE",
+      "initialStatus": "In service",
+      "dateLabel": "Next service",
+      "nameLabel": "Extinguisher",
+      "ownerLabel": "Custodian",
+      "nav": true,
+      "fields": [
+        { "key": "extinguisherType", "label": "Type", "type": "select", "required": true, "options": ["ABC powder", "CO₂", "Foam", "Water", "Clean agent"] },
+        { "key": "capacity", "label": "Capacity", "type": "text", "placeholder": "e.g. 6 kg" },
+        { "key": "location", "label": "Location", "type": "text" },
+        { "key": "lastService", "label": "Last service", "type": "date" },
+        { "key": "pressure", "label": "Pressure status", "type": "select", "options": ["Normal", "Low", "Overcharged"] },
+        { "key": "tagNumber", "label": "Tag number", "type": "text" }
+      ]
+    },
+    "fire_equipment": {
+      "label": "Fire Equipment Inspection",
+      "module": "Fire Safety",
+      "department": "safety",
+      "prefix": "FEI",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Next inspection",
+      "nameLabel": "Inspection",
+      "ownerLabel": "Inspector",
+      "nav": true,
+      "fields": [
+        { "key": "equipmentType", "label": "Equipment type", "type": "select", "required": true, "options": ["Extinguisher", "Hydrant", "Hose reel", "Sprinkler", "Fire alarm", "Smoke detector", "Emergency light"] },
+        { "key": "location", "label": "Location", "type": "text" },
+        { "key": "lastInspection", "label": "Last inspection", "type": "date" },
+        { "key": "result", "label": "Result", "type": "select", "options": ["Pass", "Pass with observations", "Fail"] },
+        { "key": "defects", "label": "Defects / observations", "type": "textarea", "wide": true }
+      ]
+    },
+    "tpi": {
+      "label": "TPI",
+      "module": "TPI",
+      "department": "safety",
+      "prefix": "TPI",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Certificate valid until",
+      "nameLabel": "Third-party inspection",
+      "ownerLabel": "Requested by",
+      "nav": true,
+      "fields": [
+        { "key": "equipmentType", "label": "Equipment type", "type": "select", "required": true, "options": ["Tower crane", "Mobile crane", "Hoist", "Lifting gear", "Pressure vessel", "Scaffold", "Other"] },
+        { "key": "agency", "label": "Inspection agency", "type": "text", "required": true },
+        { "key": "inspector", "label": "Inspector", "type": "text" },
+        { "key": "certificateNo", "label": "Certificate number", "type": "text" },
+        { "key": "result", "label": "Result", "type": "select", "options": ["Pass", "Conditional", "Fail"] },
+        { "key": "observations", "label": "Observations", "type": "textarea", "wide": true }
+      ]
+    },
+    "tower_crane": {
+      "label": "Tower Crane Inspection",
+      "module": "Crane & Hoist",
+      "department": "engineering",
+      "prefix": "TC",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Next inspection",
+      "nameLabel": "Tower crane",
+      "ownerLabel": "Crane custodian",
+      "nav": true,
+      "fields": [
+        { "key": "craneId", "label": "Crane ID", "type": "text", "required": true },
+        { "key": "capacity", "label": "Rated capacity", "type": "text" },
+        { "key": "lastInspection", "label": "Last inspection", "type": "date" },
+        { "key": "loadTest", "label": "Load test", "type": "select", "options": ["Pass", "Fail", "Not due"] },
+        { "key": "result", "label": "Inspection result", "type": "select", "options": ["Pass", "Pass with observations", "Fail"] },
+        { "key": "defects", "label": "Defects", "type": "textarea", "wide": true }
+      ]
+    },
+    "hoist": {
+      "label": "Passenger / Material Hoist",
+      "module": "Crane & Hoist",
+      "department": "engineering",
+      "prefix": "HST",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Next inspection",
+      "nameLabel": "Hoist",
+      "ownerLabel": "Hoist custodian",
+      "nav": true,
+      "fields": [
+        { "key": "hoistId", "label": "Hoist ID", "type": "text", "required": true },
+        { "key": "hoistType", "label": "Hoist type", "type": "select", "options": ["Passenger", "Material", "Passenger & material"] },
+        { "key": "capacity", "label": "Rated capacity", "type": "text" },
+        { "key": "lastInspection", "label": "Last inspection", "type": "date" },
+        { "key": "loadTest", "label": "Load test", "type": "select", "options": ["Pass", "Fail", "Not due"] },
+        { "key": "result", "label": "Inspection result", "type": "select", "options": ["Pass", "Pass with observations", "Fail"] }
+      ]
+    },
+    "lifting_tools": {
+      "label": "Lifting Tools & Tackles",
+      "module": "Lifting Tools",
+      "department": "safety",
+      "prefix": "LTT",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Next inspection",
+      "nameLabel": "Lifting tool",
+      "ownerLabel": "Custodian",
+      "nav": true,
+      "fields": [
+        { "key": "toolType", "label": "Tool type", "type": "select", "required": true, "options": ["Shackle", "Sling", "Chain", "Hook", "Beam", "Spreader", "Turnbuckle", "Other"] },
+        { "key": "capacity", "label": "SWL / capacity", "type": "text" },
+        { "key": "serial", "label": "Serial / ID", "type": "text" },
+        { "key": "lastInspection", "label": "Last inspection", "type": "date" },
+        { "key": "result", "label": "Result", "type": "select", "options": ["Pass", "Pass with observations", "Fail"] }
+      ]
+    },
+    "medical_fitness": {
+      "label": "Medical Fitness",
+      "module": "Medical Fitness",
+      "department": "hr",
+      "prefix": "MED",
+      "initialStatus": "Pending",
+      "dateLabel": "Valid until",
+      "nameLabel": "Medical fitness",
+      "ownerLabel": "Examined by",
+      "nav": true,
+      "fields": [
+        { "key": "employee", "label": "Employee / worker", "type": "text", "required": true },
+        { "key": "fitnessStatus", "label": "Fitness status", "type": "select", "required": true, "options": ["Fit", "Fit with restrictions", "Temporarily unfit", "Unfit"] },
+        { "key": "clinic", "label": "Clinic / hospital", "type": "text" },
+        { "key": "restrictions", "label": "Restrictions", "type": "textarea", "wide": true },
+        { "key": "nextExam", "label": "Next examination", "type": "date" }
+      ]
+    },
+    "labour_welfare": {
+      "label": "Labour Welfare",
+      "module": "Labour Welfare",
+      "department": "hr",
+      "prefix": "LW",
+      "initialStatus": "Open",
+      "dateLabel": "Next check",
+      "nameLabel": "Welfare check",
+      "ownerLabel": "Checked by",
+      "nav": true,
+      "fields": [
+        { "key": "welfareType", "label": "Welfare type", "type": "select", "required": true, "options": ["Drinking water", "Toilets", "Rest shelter", "Canteen", "First aid", "Crèche", "Washing", "Other"] },
+        { "key": "location", "label": "Location", "type": "text" },
+        { "key": "provider", "label": "Provider / contractor", "type": "text" },
+        { "key": "condition", "label": "Condition", "type": "select", "options": ["Adequate", "Needs improvement", "Not adequate"] },
+        { "key": "issues", "label": "Issues / actions", "type": "textarea", "wide": true }
+      ]
+    },
+    "capa": {
+      "label": "CAPA",
+      "module": "CAPA",
+      "department": "quality",
+      "prefix": "CAPA",
+      "initialStatus": "Open",
+      "dateLabel": "Target closure",
+      "nameLabel": "Corrective action",
+      "ownerLabel": "Action owner",
+      "nav": true,
+      "fields": [
+        { "key": "source", "label": "Source", "type": "select", "required": true, "options": ["Incident", "NCR", "Audit", "Inspection", "Near miss", "Complaint", "Other"] },
+        { "key": "rootCause", "label": "Root cause", "type": "textarea", "wide": true },
+        { "key": "correctiveAction", "label": "Corrective action", "type": "textarea", "wide": true },
+        { "key": "preventiveAction", "label": "Preventive action", "type": "textarea", "wide": true },
+        { "key": "verification", "label": "Verification / effectiveness", "type": "textarea", "wide": true }
+      ]
+    },
+    "safety_statistics": {
+      "label": "Safety Statistics",
+      "module": "Safety Statistics",
+      "department": "safety",
+      "prefix": "STAT",
+      "initialStatus": "Draft",
+      "dateLabel": "Period end",
+      "nameLabel": "Statistics period",
+      "ownerLabel": "Compiled by",
+      "nav": true,
+      "fields": [
+        { "key": "period", "label": "Period", "type": "text", "required": true, "placeholder": "e.g. December 2026" },
+        { "key": "manHours", "label": "Man-hours worked", "type": "number" },
+        { "key": "lostTime", "label": "Lost-time incidents", "type": "number" },
+        { "key": "firstAid", "label": "First-aid cases", "type": "number" },
+        { "key": "nearMisses", "label": "Near misses", "type": "number" },
+        { "key": "ltifr", "label": "LTIFR", "type": "number" },
+        { "key": "trir", "label": "TRIR", "type": "number" }
+      ]
+    },
+    "employee": {
+      "label": "Employee Master",
+      "module": "Employee Master",
+      "department": "hr",
+      "prefix": "EMP",
+      "initialStatus": "Active",
+      "dateLabel": "Join date",
+      "nameLabel": "Employee",
+      "ownerLabel": "Department",
+      "nav": true,
+      "fields": [
+        { "key": "employeeId", "label": "Employee ID", "type": "text", "required": true },
+        { "key": "designation", "label": "Designation", "type": "text" },
+        { "key": "department", "label": "Department", "type": "text" },
+        { "key": "phone", "label": "Phone", "type": "text" },
+        { "key": "bloodGroup", "label": "Blood group", "type": "select", "options": ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"] },
+        { "key": "status", "label": "Employment status", "type": "select", "options": ["Permanent", "Contract", "Trainee", "Consultant"] }
+      ]
+    },
+    "deployment": {
+      "label": "Deployment",
+      "module": "Deployment",
+      "department": "hr",
+      "prefix": "DEP",
+      "initialStatus": "Active",
+      "dateLabel": "From date",
+      "nameLabel": "Deployment",
+      "ownerLabel": "Supervisor",
+      "nav": true,
+      "fields": [
+        { "key": "employee", "label": "Employee", "type": "text", "required": true },
+        { "key": "zone", "label": "Zone / area", "type": "text" },
+        { "key": "shift", "label": "Shift", "type": "select", "options": ["Day", "Night", "General", "Rotational"] },
+        { "key": "toDate", "label": "To date", "type": "date" }
+      ]
+    },
+    "labour_document": {
+      "label": "Labour Documents",
+      "module": "Labour Documents",
+      "department": "hr",
+      "prefix": "LDOC",
+      "initialStatus": "Pending",
+      "dateLabel": "Valid until",
+      "nameLabel": "Labour document",
+      "ownerLabel": "Verified by",
+      "nav": true,
+      "fields": [
+        { "key": "documentType", "label": "Document type", "type": "select", "required": true, "options": ["ID proof", "Address proof", "Bank details", "PF", "ESI", "Police verification", "Medical", "Other"] },
+        { "key": "employee", "label": "Employee / worker", "type": "text", "required": true },
+        { "key": "number", "label": "Document number", "type": "text" },
+        { "key": "issuedDate", "label": "Issued date", "type": "date" },
+        { "key": "verified", "label": "Verified", "type": "select", "options": ["Yes", "No", "Pending"] }
+      ]
+    },
+    "leave": {
+      "label": "Leave",
+      "module": "Leave",
+      "department": "hr",
+      "prefix": "LV",
+      "initialStatus": "Pending",
+      "dateLabel": "From date",
+      "nameLabel": "Leave request",
+      "ownerLabel": "Requested by",
+      "nav": true,
+      "fields": [
+        { "key": "employee", "label": "Employee", "type": "text", "required": true },
+        { "key": "leaveType", "label": "Leave type", "type": "select", "required": true, "options": ["Casual", "Sick", "Earned", "Compensatory", "Unpaid", "Maternity", "Other"] },
+        { "key": "toDate", "label": "To date", "type": "date" },
+        { "key": "days", "label": "Days", "type": "number" },
+        { "key": "approver", "label": "Approver", "type": "text" },
+        { "key": "reason", "label": "Reason", "type": "textarea", "wide": true }
+      ]
+    },
+    "maintenance": {
+      "label": "Maintenance",
+      "module": "Maintenance",
+      "department": "engineering",
+      "prefix": "MNT",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Next due",
+      "nameLabel": "Maintenance job",
+      "ownerLabel": "Assigned to",
+      "nav": true,
+      "fields": [
+        { "key": "equipment", "label": "Equipment", "type": "text", "required": true },
+        { "key": "maintenanceType", "label": "Maintenance type", "type": "select", "required": true, "options": ["Breakdown", "Preventive", "Predictive", "Inspection", "Overhaul"] },
+        { "key": "performedBy", "label": "Performed by", "type": "text" },
+        { "key": "completedDate", "label": "Completed date", "type": "date" },
+        { "key": "findings", "label": "Findings / work done", "type": "textarea", "wide": true }
+      ]
+    },
+    "preventive_maintenance": {
+      "label": "Preventive Maintenance",
+      "module": "Preventive Maintenance",
+      "department": "engineering",
+      "prefix": "PM",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Next due",
+      "nameLabel": "PM schedule",
+      "ownerLabel": "Assigned to",
+      "nav": true,
+      "fields": [
+        { "key": "equipment", "label": "Equipment", "type": "text", "required": true },
+        { "key": "frequency", "label": "Frequency", "type": "select", "required": true, "options": ["Daily", "Weekly", "Monthly", "Quarterly", "Half-yearly", "Annual"] },
+        { "key": "lastDone", "label": "Last completed", "type": "date" },
+        { "key": "checklist", "label": "Checklist", "type": "textarea", "wide": true },
+        { "key": "assignedTo", "label": "Assigned to", "type": "text" }
+      ]
+    },
+    "material_register": {
+      "label": "Material Register",
+      "module": "Material Register",
+      "department": "engineering",
+      "prefix": "MAT",
+      "initialStatus": "Received",
+      "dateLabel": "Received date",
+      "nameLabel": "Material",
+      "ownerLabel": "Store keeper",
+      "nav": true,
+      "fields": [
+        { "key": "materialType", "label": "Material type", "type": "text", "required": true },
+        { "key": "grade", "label": "Grade / specification", "type": "text" },
+        { "key": "quantity", "label": "Quantity", "type": "text" },
+        { "key": "supplier", "label": "Supplier", "type": "text" },
+        { "key": "testStatus", "label": "Test status", "type": "select", "options": ["Pending", "Passed", "Failed", "Not required"] }
+      ]
+    },
+    "equipment_inspection": {
+      "label": "Equipment Inspection",
+      "module": "Equipment Inspection",
+      "department": "engineering",
+      "prefix": "EQI",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Next due",
+      "nameLabel": "Equipment inspection",
+      "ownerLabel": "Inspector",
+      "nav": true,
+      "fields": [
+        { "key": "equipment", "label": "Equipment", "type": "text", "required": true },
+        { "key": "inspectionType", "label": "Inspection type", "type": "select", "required": true, "options": ["Daily", "Weekly", "Monthly", "Pre-use", "Statutory", "Third-party"] },
+        { "key": "result", "label": "Result", "type": "select", "options": ["Pass", "Pass with observations", "Fail"] },
+        { "key": "defects", "label": "Defects / observations", "type": "textarea", "wide": true }
+      ]
+    },
+    "calibration": {
+      "label": "Calibration",
+      "module": "Calibration",
+      "department": "engineering",
+      "prefix": "CAL",
+      "initialStatus": "Due",
+      "dateLabel": "Next due",
+      "nameLabel": "Instrument calibration",
+      "ownerLabel": "Custodian",
+      "nav": true,
+      "fields": [
+        { "key": "instrument", "label": "Instrument", "type": "text", "required": true },
+        { "key": "serial", "label": "Serial number", "type": "text" },
+        { "key": "calibrationDate", "label": "Calibration date", "type": "date" },
+        { "key": "agency", "label": "Calibration agency", "type": "text" },
+        { "key": "certificateNo", "label": "Certificate number", "type": "text" },
+        { "key": "result", "label": "Result", "type": "select", "options": ["Pass", "Fail", "Adjusted"] }
+      ]
+    },
+    "electrical_inspection": {
+      "label": "Electrical Inspection",
+      "module": "Electrical Inspection",
+      "department": "mep",
+      "prefix": "EIN",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Next inspection",
+      "nameLabel": "Electrical inspection",
+      "ownerLabel": "Inspector",
+      "nav": true,
+      "fields": [
+        { "key": "panel", "label": "Panel / equipment", "type": "text", "required": true },
+        { "key": "inspectionType", "label": "Inspection type", "type": "select", "required": true, "options": ["Visual", "Thermographic", "Insulation", "RCD trip", "Earth loop", "Full"] },
+        { "key": "earthing", "label": "Earthing status", "type": "select", "options": ["Pass", "Fail", "Not tested"] },
+        { "key": "insulation", "label": "Insulation resistance", "type": "text" },
+        { "key": "rcd", "label": "RCD trip test", "type": "select", "options": ["Pass", "Fail", "Not tested"] },
+        { "key": "result", "label": "Result", "type": "select", "options": ["Pass", "Pass with observations", "Fail"] }
+      ]
+    },
+    "earthing": {
+      "label": "Earthing",
+      "module": "Earthing",
+      "department": "mep",
+      "prefix": "EAR",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Next due",
+      "nameLabel": "Earthing point",
+      "ownerLabel": "Tester",
+      "nav": true,
+      "fields": [
+        { "key": "point", "label": "Earthing point", "type": "text", "required": true },
+        { "key": "resistance", "label": "Resistance (Ω)", "type": "number" },
+        { "key": "testDate", "label": "Test date", "type": "date" },
+        { "key": "tester", "label": "Tester", "type": "text" },
+        { "key": "result", "label": "Result", "type": "select", "options": ["Pass", "Fail"] }
+      ]
+    },
+    "loto": {
+      "label": "LOTO",
+      "module": "LOTO",
+      "department": "mep",
+      "prefix": "LOTO",
+      "initialStatus": "Applied",
+      "dateLabel": "Applied date",
+      "nameLabel": "LOTO isolation",
+      "ownerLabel": "Applied by",
+      "nav": true,
+      "fields": [
+        { "key": "equipment", "label": "Equipment", "type": "text", "required": true },
+        { "key": "isolationPoint", "label": "Isolation point", "type": "text", "required": true },
+        { "key": "lockNo", "label": "Lock number", "type": "text" },
+        { "key": "tagNo", "label": "Tag number", "type": "text" },
+        { "key": "appliedBy", "label": "Applied by", "type": "text" },
+        { "key": "removedAt", "label": "Removed date", "type": "date" }
+      ]
+    },
+    "electrical_equipment": {
+      "label": "Electrical Equipment",
+      "module": "Electrical Equipment",
+      "department": "mep",
+      "prefix": "EEQ",
+      "initialStatus": "In service",
+      "dateLabel": "Next inspection",
+      "nameLabel": "Electrical equipment",
+      "ownerLabel": "Custodian",
+      "nav": true,
+      "fields": [
+        { "key": "equipment", "label": "Equipment", "type": "text", "required": true },
+        { "key": "rating", "label": "Rating", "type": "text", "placeholder": "e.g. 415 V / 63 A" },
+        { "key": "location", "label": "Location", "type": "text" },
+        { "key": "lastInspection", "label": "Last inspection", "type": "date" },
+        { "key": "condition", "label": "Condition", "type": "select", "options": ["Good", "Needs attention", "Out of service"] }
+      ]
+    },
+    "generator_inspection": {
+      "label": "Generator Inspection",
+      "module": "Generator Inspection",
+      "department": "mep",
+      "prefix": "GEN",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Next inspection",
+      "nameLabel": "Generator inspection",
+      "ownerLabel": "Inspector",
+      "nav": true,
+      "fields": [
+        { "key": "generator", "label": "Generator", "type": "text", "required": true },
+        { "key": "capacity", "label": "Capacity", "type": "text" },
+        { "key": "loadTest", "label": "Load test", "type": "select", "options": ["Pass", "Fail", "Not due"] },
+        { "key": "fuelLevel", "label": "Fuel level (%)", "type": "number" },
+        { "key": "coolant", "label": "Coolant / oil", "type": "select", "options": ["Normal", "Low", "Top-up required"] },
+        { "key": "result", "label": "Result", "type": "select", "options": ["Pass", "Pass with observations", "Fail"] }
+      ]
+    },
+    "cable_inspection": {
+      "label": "Cable Inspection",
+      "module": "Cable Inspection",
+      "department": "mep",
+      "prefix": "CAB",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Next inspection",
+      "nameLabel": "Cable inspection",
+      "ownerLabel": "Inspector",
+      "nav": true,
+      "fields": [
+        { "key": "cableId", "label": "Cable ID", "type": "text", "required": true },
+        { "key": "from", "label": "From", "type": "text" },
+        { "key": "to", "label": "To", "type": "text" },
+        { "key": "insulation", "label": "Insulation resistance", "type": "text" },
+        { "key": "continuity", "label": "Continuity", "type": "select", "options": ["Pass", "Fail", "Not tested"] },
+        { "key": "result", "label": "Result", "type": "select", "options": ["Pass", "Pass with observations", "Fail"] }
+      ]
+    },
+    "quality_inspection": {
+      "label": "Quality Inspection",
+      "module": "Quality Inspection",
+      "department": "quality",
+      "prefix": "QI",
+      "initialStatus": "Scheduled",
+      "dateLabel": "Inspection date",
+      "nameLabel": "Quality inspection",
+      "ownerLabel": "Inspector",
+      "nav": true,
+      "fields": [
+        { "key": "activity", "label": "Activity / location", "type": "text", "required": true },
+        { "key": "specification", "label": "Specification", "type": "text" },
+        { "key": "inspectionType", "label": "Inspection type", "type": "select", "options": ["Incoming", "In-process", "Final", "Witness", "Hold point"] },
+        { "key": "result", "label": "Result", "type": "select", "options": ["Pass", "Pass with observations", "Fail"] },
+        { "key": "findings", "label": "Findings", "type": "textarea", "wide": true }
+      ]
+    },
+    "material_testing": {
+      "label": "Material Testing",
+      "module": "Material Testing",
+      "department": "quality",
+      "prefix": "MT",
+      "initialStatus": "Pending",
+      "dateLabel": "Report date",
+      "nameLabel": "Material test",
+      "ownerLabel": "Requested by",
+      "nav": true,
+      "fields": [
+        { "key": "material", "label": "Material", "type": "text", "required": true },
+        { "key": "testType", "label": "Test type", "type": "select", "required": true, "options": ["Cube test", "Tensile", "UT", "NDT", "Soil", "Bitumen", "Chemical", "Other"] },
+        { "key": "sampleId", "label": "Sample ID", "type": "text" },
+        { "key": "lab", "label": "Laboratory", "type": "text" },
+        { "key": "result", "label": "Result", "type": "select", "options": ["Pass", "Fail", "Inconclusive"] },
+        { "key": "reportNo", "label": "Report number", "type": "text" }
+      ]
+    },
+    "quality_audit": {
+      "label": "Quality Audit",
+      "module": "Quality Audit",
+      "department": "quality",
+      "prefix": "QA",
+      "initialStatus": "Planned",
+      "dateLabel": "Audit date",
+      "nameLabel": "Quality audit",
+      "ownerLabel": "Lead auditor",
+      "nav": true,
+      "fields": [
+        { "key": "auditType", "label": "Audit type", "type": "select", "required": true, "options": ["Internal", "External", "Client", "Supplier", "Certification"] },
+        { "key": "auditor", "label": "Auditor", "type": "text" },
+        { "key": "score", "label": "Score (%)", "type": "number" },
+        { "key": "findings", "label": "Findings", "type": "number" },
+        { "key": "closedFindings", "label": "Findings closed", "type": "number" }
+      ]
+    },
+    "corrective_action": {
+      "label": "Corrective Action",
+      "module": "Corrective Action",
+      "department": "quality",
+      "prefix": "CA",
+      "initialStatus": "Open",
+      "dateLabel": "Target closure",
+      "nameLabel": "Corrective action",
+      "ownerLabel": "Action owner",
+      "nav": true,
+      "fields": [
+        { "key": "source", "label": "Source", "type": "select", "required": true, "options": ["NCR", "Audit", "Inspection", "Complaint", "Other"] },
+        { "key": "rootCause", "label": "Root cause", "type": "textarea", "wide": true },
+        { "key": "action", "label": "Corrective action", "type": "textarea", "wide": true },
+        { "key": "verification", "label": "Verification", "type": "textarea", "wide": true },
+        { "key": "effectiveness", "label": "Effectiveness", "type": "select", "options": ["Effective", "Not effective", "Pending verification"] }
+      ]
+    },
+    "facility": {
+      "label": "Facility",
+      "module": "Facilities",
+      "department": "administration",
+      "prefix": "FAC",
+      "initialStatus": "Active",
+      "dateLabel": "Next inspection",
+      "nameLabel": "Facility",
+      "ownerLabel": "Custodian",
+      "nav": true,
+      "fields": [
+        { "key": "facilityType", "label": "Facility type", "type": "select", "required": true, "options": ["Office", "Store", "Workshop", "Canteen", "Toilet block", "Rest shelter", "First aid room", "Other"] },
+        { "key": "location", "label": "Location", "type": "text" },
+        { "key": "condition", "label": "Condition", "type": "select", "options": ["Good", "Needs attention", "Not usable"] },
+        { "key": "lastInspection", "label": "Last inspection", "type": "date" },
+        { "key": "remarks", "label": "Remarks", "type": "textarea", "wide": true }
+      ]
+    },
+    "accommodation": {
+      "label": "Accommodation",
+      "module": "Accommodation",
+      "department": "administration",
+      "prefix": "ACM",
+      "initialStatus": "Active",
+      "dateLabel": "Next inspection",
+      "nameLabel": "Accommodation",
+      "ownerLabel": "Warden",
+      "nav": true,
+      "fields": [
+        { "key": "building", "label": "Building / block", "type": "text", "required": true },
+        { "key": "roomCount", "label": "Rooms", "type": "number" },
+        { "key": "occupants", "label": "Occupants", "type": "number" },
+        { "key": "capacity", "label": "Capacity", "type": "number" },
+        { "key": "condition", "label": "Condition", "type": "select", "options": ["Good", "Needs attention", "Not usable"] },
+        { "key": "issues", "label": "Issues", "type": "textarea", "wide": true }
+      ]
+    },
+    "transport": {
+      "label": "Transport",
+      "module": "Transport",
+      "department": "administration",
+      "prefix": "TRP",
+      "initialStatus": "Active",
+      "dateLabel": "Next inspection",
+      "nameLabel": "Transport service",
+      "ownerLabel": "Transport in-charge",
+      "nav": true,
+      "fields": [
+        { "key": "vehicleType", "label": "Vehicle type", "type": "select", "required": true, "options": ["Bus", "Van", "Car", "Ambulance", "Other"] },
+        { "key": "route", "label": "Route", "type": "text" },
+        { "key": "driver", "label": "Driver", "type": "text" },
+        { "key": "capacity", "label": "Capacity", "type": "number" },
+        { "key": "condition", "label": "Condition", "type": "select", "options": ["Good", "Needs attention", "Out of service"] },
+        { "key": "issues", "label": "Issues", "type": "textarea", "wide": true }
+      ]
+    },
+    "welfare_facility": {
+      "label": "Welfare Facilities",
+      "module": "Welfare Facilities",
+      "department": "administration",
+      "prefix": "WF",
+      "initialStatus": "Active",
+      "dateLabel": "Next check",
+      "nameLabel": "Welfare facility",
+      "ownerLabel": "Checked by",
+      "nav": true,
+      "fields": [
+        { "key": "facilityType", "label": "Facility type", "type": "select", "required": true, "options": ["Drinking water", "Toilets", "Rest shelter", "Canteen", "First aid", "Washing area", "Other"] },
+        { "key": "location", "label": "Location", "type": "text" },
+        { "key": "condition", "label": "Condition", "type": "select", "options": ["Adequate", "Needs improvement", "Not adequate"] },
+        { "key": "issues", "label": "Issues / actions", "type": "textarea", "wide": true }
+      ]
+    },
+    "asset": {
+      "label": "Asset",
+      "module": "Assets",
+      "department": "administration",
+      "prefix": "AST",
+      "initialStatus": "Active",
+      "dateLabel": "Next verification",
+      "nameLabel": "Asset",
+      "ownerLabel": "Assigned to",
+      "nav": true,
+      "fields": [
+        { "key": "assetType", "label": "Asset type", "type": "select", "required": true, "options": ["IT equipment", "Furniture", "Appliance", "Vehicle", "Tool", "Other"] },
+        { "key": "assetTag", "label": "Asset tag", "type": "text" },
+        { "key": "location", "label": "Location", "type": "text" },
+        { "key": "condition", "label": "Condition", "type": "select", "options": ["Good", "Needs repair", "Disposed"] },
+        { "key": "lastVerified", "label": "Last verified", "type": "date" }
+      ]
+    },
+    "security_incident": {
+      "label": "Security Incident",
+      "module": "Security Incidents",
+      "department": "security",
+      "prefix": "SI",
+      "initialStatus": "Open",
+      "dateLabel": "Target close",
+      "nameLabel": "Security incident",
+      "ownerLabel": "Reported by",
+      "nav": true,
+      "fields": [
+        { "key": "incidentType", "label": "Incident type", "type": "select", "required": true, "options": ["Unauthorised entry", "Theft", "Lost ID", "Access breach", "Dispute", "Vehicle incident", "Other"] },
+        { "key": "location", "label": "Location", "type": "text" },
+        { "key": "actionTaken", "label": "Action taken", "type": "textarea", "wide": true },
+        { "key": "policeReport", "label": "Police report number", "type": "text" },
+        { "key": "closedBy", "label": "Closed by", "type": "text" }
+      ]
+    },
+    "purchase_request": {
+      "label": "PPE & Material Request",
+      "module": "PPE & Materials",
+      "department": "procurement",
+      "prefix": "PUR",
+      "initialStatus": "Draft",
+      "dateLabel": "Required by",
+      "nameLabel": "Request title",
+      "ownerLabel": "Requested by",
+      "nav": true,
+      "fields": [
+        { "key": "requestType", "label": "Request type", "type": "select", "required": true, "options": ["PPE", "Material", "Equipment", "Consumable", "Service", "Other"] },
+        { "key": "items", "label": "PPE / items required", "type": "textarea", "wide": true, "required": true },
+        { "key": "size", "label": "Size / specification", "type": "text" },
+        { "key": "quantity", "label": "Quantity", "type": "text" },
+        { "key": "deliveryLocation", "label": "Delivery location", "type": "text" },
+        { "key": "budget", "label": "Estimated budget (optional)", "type": "number" },
+        { "key": "approver", "label": "Approver", "type": "text" }
+      ]
+    },
+    "vendor": {
+      "label": "Vendor",
+      "module": "Vendors",
+      "department": "procurement",
+      "prefix": "VEN",
+      "initialStatus": "Approved",
+      "dateLabel": "Review date",
+      "nameLabel": "Vendor",
+      "ownerLabel": "Category manager",
+      "nav": true,
+      "fields": [
+        { "key": "vendorType", "label": "Vendor type", "type": "select", "required": true, "options": ["Material supplier", "Service provider", "Contractor", "Consultant", "Other"] },
+        { "key": "contact", "label": "Contact", "type": "text" },
+        { "key": "gst", "label": "GST / tax ID", "type": "text" },
+        { "key": "category", "label": "Category", "type": "text" },
+        { "key": "rating", "label": "Performance rating", "type": "select", "options": ["Excellent", "Good", "Satisfactory", "Needs improvement"] },
+        { "key": "approved", "label": "Approved", "type": "select", "options": ["Yes", "No", "Pending"] }
+      ]
+    },
+    "material_procurement": {
+      "label": "Material Procurement",
+      "module": "Material Procurement",
+      "department": "procurement",
+      "prefix": "MP",
+      "initialStatus": "Draft",
+      "dateLabel": "Delivery date",
+      "nameLabel": "Procurement",
+      "ownerLabel": "Buyer",
+      "nav": true,
+      "fields": [
+        { "key": "material", "label": "Material", "type": "text", "required": true },
+        { "key": "vendor", "label": "Vendor", "type": "text" },
+        { "key": "poNumber", "label": "PO number", "type": "text" },
+        { "key": "quantity", "label": "Quantity", "type": "text" },
+        { "key": "inspection", "label": "Inspection status", "type": "select", "options": ["Pending", "Passed", "Failed", "Not required"] }
+      ]
+    },
+    "supplier_document": {
+      "label": "Supplier Documents",
+      "module": "Supplier Documents",
+      "department": "procurement",
+      "prefix": "SD",
+      "initialStatus": "Pending",
+      "dateLabel": "Valid until",
+      "nameLabel": "Supplier document",
+      "ownerLabel": "Verified by",
+      "nav": true,
+      "fields": [
+        { "key": "supplier", "label": "Supplier", "type": "text", "required": true },
+        { "key": "documentType", "label": "Document type", "type": "select", "required": true, "options": ["GST certificate", "PAN", "Insurance", "ISO certificate", "Test certificate", "Compliance certificate", "Other"] },
+        { "key": "number", "label": "Document number", "type": "text" },
+        { "key": "verified", "label": "Verified", "type": "select", "options": ["Yes", "No", "Pending"] }
+      ]
+    }
+  }
+}
